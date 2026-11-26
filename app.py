@@ -437,8 +437,11 @@ def add_more_foods():
     connection.close()
 
     print("Five additional food items added successfully!")
+
+# Initialize the database when the Flask application starts
+create_database()
+add_quality_column()
+add_more_foods()
+
 if __name__ == "__main__":
-    create_database()
-    add_quality_column()
-    add_more_foods()
     app.run(debug=True)
