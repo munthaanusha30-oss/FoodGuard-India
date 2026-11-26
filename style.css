@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5fff5;
+    color: #333;
+}
+
+/* Navigation Bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #087f5b;
+    padding: 20px 40px;
+}
+
+.logo {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: yellow;
+}
+
+/* Welcome Section */
+
+.hero {
+    background: linear-gradient(120deg, #d8f3dc, #95d5b2);
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #075c42;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.btn {
+    background-color: #087f5b;
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #055f43;
+}
+
+/* About Section */
+
+.about {
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.about h2,
+.categories h2,
+.safety h2,
+.contact h2 {
+    color: #087f5b;
+    margin-bottom: 20px;
+}
+
+.about p,
+.safety p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* Food Categories */
+
+.categories {
+    padding: 60px 30px;
+    text-align: center;
+    background-color: #e9f5ec;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background-color: white;
+    padding: 30px;
+    width: 230px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h3 {
+    color: #087f5b;
+    margin-bottom: 15px;
+}
+
+/* Food Safety */
+
+.safety {
+    padding: 60px 30px;
+    text-align: center;
+}
+
+/* Contact */
+
+.contact {
+    padding: 50px 30px;
+    text-align: center;
+    background-color: #e9f5ec;
+}
+
+/* Footer */
+
+footer {
+    background-color: #075c42;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 2;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+/* Food Information Page */
+
+.food-details {
+    padding: 50px 30px;
+    text-align: center;
+    background-color: white;
+    margin: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.food-details h2 {
+    color: #087f5b;
+    margin-bottom: 20px;
+}
+
+.food-details p {
+    font-size: 17px;
+    line-height: 2;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #087f5b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: orange;
+}
+.chatbot-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.chatbot-container h1 {
+    color: #087f5b;
+    margin-bottom: 15px;
+}
+
+#chat-box {
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.bot-message {
+    background: #d8f3dc;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.user-message {
+    background: #dbeafe;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    text-align: right;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.chat-input button {
+    background: #087f5b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}

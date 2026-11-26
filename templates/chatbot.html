@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodGuard India - Food Assistant</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="chat-page">
+
+    <header class="navbar">
+        <a href="/" class="logo">🥗 FoodGuard <span>India</span></a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/food">Food Guide</a>
+            <a href="/chatbot">AI Chatbot</a>
+            <a href="/report">Report Food</a>
+            <a href="/resources">Resources</a>
+        </nav>
+    </header>
+
+    <main class="fg-chat-container">
+
+        <!-- Chatbot Header -->
+        <div class="fg-chat-header">
+            <div class="fg-chat-avatar">🤖</div>
+
+            <div>
+                <h1>FoodGuard Assistant</h1>
+                <p><span class="fg-online-dot"></span> Online | Food Safety Awareness</p>
+            </div>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="fg-chat-welcome">
+            <h2>Hello! Welcome to FoodGuard India 👋</h2>
+
+            <p>
+                Learn about food adulteration, common warning signs,
+                possible health effects and food safety tips.
+            </p>
+        </div>
+
+        <!-- General Questions -->
+        <h3 class="fg-quick-title">💡 Suggested Questions</h3>
+
+        <div class="fg-quick-buttons">
+            <button onclick="askQuestion('What is food adulteration?')">
+                What is food adulteration?
+            </button>
+
+            <button onclick="askQuestion('What are the health effects of food adulteration?')">
+                ❤️ Health effects
+            </button>
+
+            <button onclick="askQuestion('How can I report adulterated food?')">
+                📢 How to report food?
+            </button>
+
+            <button onclick="askQuestion('How can I identify food quality problems?')">
+                🔍 Food quality awareness
+            </button>
+        </div>
+
+        <!-- Food Selection -->
+        <h3 class="fg-quick-title">🥗 Choose a Food Item</h3>
+
+        <div class="fg-food-buttons">
+
+            <button onclick="askQuestion('Tell me about Milk')">🥛 Milk</button>
+
+            <button onclick="askQuestion('Tell me about Turmeric')">🟡 Turmeric</button>
+
+            <button onclick="askQuestion('Tell me about Honey')">🍯 Honey</button>
+
+            <button onclick="askQuestion('Tell me about Chilli Powder')">🌶️ Chilli Powder</button>
+
+            <button onclick="askQuestion('Tell me about Cooking Oil')">🛢️ Cooking Oil</button>
+
+            <button onclick="askQuestion('Tell me about Black Pepper')">⚫ Black Pepper</button>
+
+            <button onclick="askQuestion('Tell me about Sugar')">🍬 Sugar</button>
+
+            <button onclick="askQuestion('Tell me about Tea Powder')">🍵 Tea Powder</button>
+
+            <button onclick="askQuestion('Tell me about Coffee Powder')">☕ Coffee Powder</button>
+
+            <button onclick="askQuestion('Tell me about Salt')">🧂 Salt</button>
+
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-box" class="fg-chat-box">
+
+            <div class="bot-message">
+                Hello! 👋 I am your FoodGuard Assistant.
+                Select a food item or type your question to learn more!
+            </div>
+
+        </div>
+
+        <!-- Input Section -->
+        <div class="fg-chat-input">
+
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Ask me about food safety..."
+                onkeydown="if(event.key === 'Enter') sendMessage()"
+            >
+
+            <button onclick="sendMessage()">Send ➤</button>
+
+        </div>
+
+        <p class="fg-chat-note">
+            ⚠️ FoodGuard provides educational awareness information.
+            It does not perform laboratory testing or confirm food purity.
+        </p>
+
+    </main>
+
+    <script>
+        function askQuestion(question) {
+            document.getElementById("user-input").value = question;
+            sendMessage();
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

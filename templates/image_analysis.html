@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Image Analysis | FoodGuard India</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="chat-page">
+
+<header class="navbar">
+    <a href="/" class="logo">🥗 FoodGuard <span>India</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/food">Food Guide</a>
+        <a href="/chatbot">AI Chatbot</a>
+        <a href="/report">Report Food</a>
+    </nav>
+</header>
+
+<main class="analysis-container">
+
+    <div class="analysis-heading">
+        <span class="tag">SMART FOOD SAFETY TOOL</span>
+        <h1>📸 Food Image Analysis</h1>
+        <p>Upload a food picture to begin your food safety check.</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label for="food_type">Select Food Category</label>
+
+        <select name="food_type" id="food_type" required>
+            <option value="">Choose food type</option>
+            <option value="Milk">🥛 Milk</option>
+            <option value="Turmeric">🟡 Turmeric</option>
+            <option value="Honey">🍯 Honey</option>
+            <option value="Chilli Powder">🌶️ Chilli Powder</option>
+            <option value="Cooking Oil">🫒 Cooking Oil</option>
+            <option value="Other">🍎 Other Food</option>
+        </select>
+
+        <label for="food_image">Upload Food Picture</label>
+
+        <input
+            type="file"
+            name="food_image"
+            id="food_image"
+            accept=".jpg,.jpeg,.png,.webp"
+            required
+        >
+
+        <div id="image-preview"></div>
+
+        <button type="submit" class="analyze-button">
+            Upload & View Image →
+        </button>
+
+    </form>
+
+    {% if error %}
+        <div class="analysis-error">{{ error }}</div>
+    {% endif %}
+
+    {% if analyzed %}
+        <div class="analysis-result">
+            <h2>✅ Image Uploaded Successfully!</h2>
+            <p><strong>Food Category:</strong> {{ food_type }}</p>
+
+            <img src="{{ uploaded_image }}" alt="Uploaded food picture">
+
+            <h3>What happens next?</h3>
+            <p>
+                Your picture is ready for the next stage of analysis.
+                No adulteration detection has been performed yet.
+            </p>
+        </div>
+    {% endif %}
+
+    <div class="analysis-warning">
+        <strong>Important food safety note</strong>
+        <p>
+            A photograph cannot confirm food purity or adulteration.
+            Laboratory testing is needed for reliable confirmation.
+        </p>
+    </div>
+
+</main>
+
+<script>
+const imageInput = document.getElementById("food_image");
+const preview = document.getElementById("image-preview");
+
+imageInput.addEventListener("change", function () {
+    preview.innerHTML = "";
+
+    const file = this.files[0];
+
+    if (file) {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(file);
+        image.alt = "Selected food preview";
+        image.style.maxWidth = "100%";
+        image.style.maxHeight = "220px";
+        image.style.borderRadius = "12px";
+        image.style.marginTop = "15px";
+
+        preview.appendChild(image);
+    }
+});
+</script>
+
+</body>
+</html>

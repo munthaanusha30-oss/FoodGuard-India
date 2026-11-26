@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FoodGuard Admin Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <section class="about">
+
+        <h1>📊 FoodGuard Admin Dashboard</h1>
+
+        <h2>Food Adulteration Reports</h2>
+
+        <h3>Total Reports: {{ reports|length }}</h3>
+    <section class="chart-section">
+
+    <h2>📊 Food Category Statistics</h2>
+
+    {% for food, count in category_counts %}
+
+    <div class="chart-row">
+
+        <strong>{{ food }}</strong>
+
+        <div class="bar-background">
+
+            <div class="bar-fill"
+                 style="width: {{ (count / (reports|length) * 100) if reports|length else 0 }}%;">
+            </div>
+
+        </div>
+
+        <span>{{ count }}</span>
+
+    </div>
+
+    {% endfor %}
+
+    </section>
+    <input
+        type="text"
+        id="reportSearch"
+        placeholder="Search food, brand or location..."
+    >
+
+        {% if reports %}
+
+        <table id="reportsTable" border="1"
+               cellpadding="10" cellspacing="0" width="100%">
+               
+            <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Brand</th>
+                <th>Place</th>
+                <th>Description</th>
+                <th>Email</th>
+                <th>Date</th>
+            </tr>
+
+            {% for report in reports %}
+
+            <tr>
+                <td>{{ report[0] }}</td>
+                <td>{{ report[1] }}</td>
+                <td>{{ report[2] }}</td>
+                <td>{{ report[3] }}</td>
+                <td>{{ report[4] }}</td>
+                <td>{{ report[5] }}</td>
+                <td>{{ report[6] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No reports submitted yet.</p>
+
+        {% endif %}
+
+    </section>
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

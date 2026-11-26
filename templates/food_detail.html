@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ food['food_name'] }} | FoodGuard India</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="fg-navbar">
+
+    <a href="/" class="fg-logo">🥗 FoodGuard <span>India</span></a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/food">Food Guide</a>
+        <a href="/chatbot">Food Assistant</a>
+        <a href="/report">Report Food</a>
+        <a href="/resources">Resources</a>
+    </nav>
+
+</header>
+
+
+<!-- FOOD DETAIL HERO -->
+
+{% set food_image = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000' %}
+{% set food_icon = '🥗' %}
+
+{% if food['food_name'] == 'Milk' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=1000' %}
+    {% set food_icon = '🥛' %}
+
+{% elif food['food_name'] == 'Turmeric' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1615485500704-8e990f9900f0?w=1000' %}
+    {% set food_icon = '🟡' %}
+
+{% elif food['food_name'] == 'Honey' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=1000' %}
+    {% set food_icon = '🍯' %}
+
+{% elif food['food_name'] == 'Chilli Powder' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1000' %}
+    {% set food_icon = '🌶️' %}
+
+{% elif food['food_name'] == 'Cooking Oil' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1000' %}
+    {% set food_icon = '🫒' %}
+
+{% elif food['food_name'] == 'Black Pepper' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1000' %}
+    {% set food_icon = '⚫' %}
+
+{% elif food['food_name'] == 'Sugar' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1581263419413-6a8e4b3b3e6d?w=1000' %}
+    {% set food_icon = '🍚' %}
+
+{% elif food['food_name'] == 'Tea Powder' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=1000' %}
+    {% set food_icon = '🍵' %}
+
+{% elif food['food_name'] == 'Coffee Powder' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=1000' %}
+    {% set food_icon = '☕' %}
+
+{% elif food['food_name'] == 'Salt' %}
+    {% set food_image = 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442e?w=1000' %}
+    {% set food_icon = '🧂' %}
+{% endif %}
+
+
+<section class="fd-hero">
+
+    <div class="fd-hero-content">
+
+        <a href="{{ url_for('food') }}" class="fd-back">
+            ← Back to Food Guide
+        </a>
+
+        <span class="fg-tag">FOOD SAFETY INFORMATION</span>
+
+        <h1>{{ food['food_name'] }}</h1>
+
+        <p>{{ food['description'] }}</p>
+
+        <div class="fd-label">
+            {{ food_icon }} Food Quality Awareness
+        </div>
+
+    </div>
+
+
+    <div class="fd-hero-image">
+
+        <img
+            src="{{ food_image }}"
+            alt="{{ food['food_name'] }}"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+        <div class="fd-image-fallback" style="display:none;">
+            {{ food_icon }}
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMATION CARDS -->
+
+<section class="fd-information">
+
+    <div class="fd-heading">
+        <span class="fg-tag">LEARN AND UNDERSTAND</span>
+
+        <h2>Everything About {{ food['food_name'] }}</h2>
+
+        <p>
+            Important information to help consumers understand
+            food quality and safety.
+        </p>
+    </div>
+
+
+    <div class="fd-grid">
+
+
+        <div class="fd-card">
+
+            <div class="fd-icon">⚠️</div>
+
+            <h3>Common Adulterants</h3>
+
+            <p>{{ food['common_adulterants'] }}</p>
+
+        </div>
+
+
+        <div class="fd-card">
+
+            <div class="fd-icon">🔍</div>
+
+            <h3>Food Quality Indicators</h3>
+
+            <p>
+                {{ food['quality_indicators'] or 'Quality information will be added soon.' }}
+            </p>
+
+            <small>
+                These indicators support consumer awareness.
+                They cannot confirm food purity.
+            </small>
+
+        </div>
+
+
+        <div class="fd-card">
+
+            <div class="fd-icon">👁️</div>
+
+            <h3>Possible Warning Signs</h3>
+
+            <p>{{ food['warning_signs'] }}</p>
+
+            <small>
+                Warning signs alone cannot confirm adulteration.
+            </small>
+
+        </div>
+
+
+        <div class="fd-card">
+
+            <div class="fd-icon">❤️</div>
+
+            <h3>Health Information</h3>
+
+            <p>{{ food['health_information'] }}</p>
+
+        </div>
+
+
+        <div class="fd-card">
+
+            <div class="fd-icon">🛡️</div>
+
+            <h3>Food Safety Tips</h3>
+
+            <p>{{ food['safety_tips'] }}</p>
+
+        </div>
+
+
+        <div class="fd-card fd-source-card">
+
+            <div class="fd-icon">📚</div>
+
+            <h3>Trusted Information</h3>
+
+            {% if food['source_url'] %}
+
+                <p>Explore additional food safety information.</p>
+
+                <a href="{{ food['source_url'] }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="fd-button">
+
+                    Visit Food Safety Resource →
+
+                </a>
+
+            {% else %}
+
+                <p>Source information will be added soon.</p>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+
+<section class="fd-disclaimer">
+
+    <h2>Important Food Safety Notice</h2>
+
+    <p>
+        FoodGuard India is an educational awareness platform.
+        It does not conduct physical food experiments,
+        laboratory testing or certify food quality.
+        Appropriate laboratory testing is needed to confirm
+        food adulteration.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="fg-footer">
+
+    <h2>🥗 FoodGuard India</h2>
+
+    <p>Creating awareness for safer food and healthier lives.</p>
+
+    <div class="fg-footer-links">
+        <a href="/">Home</a>
+        <a href="/food">Food Guide</a>
+        <a href="/chatbot">Food Assistant</a>
+        <a href="/report">Report Food</a>
+        <a href="/resources">Resources</a>
+    </div>
+
+    <p>© 2026 FoodGuard India</p>
+
+</footer>
+
+</body>
+</html>

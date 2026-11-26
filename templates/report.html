@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Food Safety Issue</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <section class="chatbot-container">
+        <h1>📝 Report Suspected Food Adulteration</h1>
+
+        <p>Share details about a food product you are concerned about.</p>
+
+        {% if submitted %}
+            <h3 style="color: green;">
+                Your demo report was submitted successfully!
+            </h3>
+        {% endif %}
+
+        <form method="POST" action="/report">
+
+            <p>Food Product Name</p>
+            <input type="text" name="food_name"
+                   placeholder="Example: Milk" required>
+
+            <p>Brand Name</p>
+            <input type="text" name="brand"
+                   placeholder="Enter brand name">
+
+            <p>Place of Purchase</p>
+            <input type="text" name="place"
+                   placeholder="Enter shop or location" required>
+
+            <p>Describe Your Concern</p>
+            <textarea name="description"
+                      placeholder="Describe what you noticed..."
+                      rows="5" required></textarea>
+
+            <p>Contact Email (Optional)</p>
+            <input type="email" name="email"
+                   placeholder="Enter your email">
+
+            <br><br>
+            <button type="submit">Submit Report</button>
+
+        </form>
+    </section>
+
+</body>
+</html>

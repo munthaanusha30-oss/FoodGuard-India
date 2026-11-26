@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Safety Resources | FoodGuard India</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .resources-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .resources-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .resource-card h2 {
+            color: #16834a;
+        }
+
+        .resource-card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 16px;
+            background: #16834a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .resource-card a:hover {
+            background: #105d35;
+        }
+
+        .resource-note {
+            margin-top: 30px;
+            padding: 18px;
+            background: #fff8df;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="resources-container">
+
+        <div class="resources-heading">
+            <h1>Food Safety Resources</h1>
+            <p>
+                Learn about food quality, food adulteration
+                and safe food practices through official resources.
+            </p>
+        </div>
+
+        <div class="resource-grid">
+
+            <div class="resource-card">
+                <h2>FSSAI</h2>
+                <p>
+                    Visit the official Indian food safety authority
+                    for food standards and consumer information.
+                </p>
+                <a href="https://foscos.fssai.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   Open FSSAI English Portal
+                </a>
+            </div>
+
+            <div class="resource-card">
+                <h2>DART Book</h2>
+                <p>
+                    Explore educational resources about simple
+                    rapid tests for possible food adulteration.
+                </p>
+                <a href="https://fssai.gov.in/dart"
+                   target="_blank" rel="noopener noreferrer">Explore DART</a>
+            </div>
+
+            <div class="resource-card">
+                <h2>Eat Right India</h2>
+                <p>
+                    Learn about healthy eating, food hygiene
+                    and food safety awareness.
+                </p>
+                <a href="https://www.eatrightindia.gov.in/"
+                   target="_blank" rel="noopener noreferrer">Visit Website</a>
+            </div>
+
+            <div class="resource-card">
+                <h2>Food Safety Connect</h2>
+                <p>
+                    Access the official consumer portal to share
+                    food safety concerns and file grievances.
+                </p>
+                <a href="https://fssai.gov.in/food-safety-connect"
+                   target="_blank" rel="noopener noreferrer">Visit Portal</a>
+            </div>
+
+        </div>
+
+        <div class="resource-note">
+            <strong>Important Awareness Note:</strong>
+            FoodGuard India provides educational information only.
+            It does not perform laboratory testing or certify food
+            quality. Official resources and laboratory testing should
+            be used for reliable verification.
+        </div>
+
+    </main>
+
+</body>
+</html>
